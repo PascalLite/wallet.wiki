@@ -463,6 +463,49 @@ ___
 ### getpendings
 
 No parameters  
+
+Request
+```
+wget --post-data '{"method":"getpendings","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "account": 290305,
+            "amount": -12.25,
+            "balance": 29.0791,
+            "block": 0,
+            "dest_account": 292224,
+            "fee": 0,
+            "opblock": 9,
+            "ophash": "00000000016E0400020000003838334639464337423845313044434442414331",
+            "optxt": "Transaction Sent to 292224-98",
+            "optype": 1,
+            "payload": "",
+            "sender_account": 290305,
+            "time": 0
+        },
+        {
+            "account": 292224,
+            "amount": 0,
+            "balance": 12.25,
+            "block": 0,
+            "enc_pubkey": "CA0220009D07F9C4B74BF29B8E17971095F90856DC0E4F1726AC7995E2FD9A1FC74C0A4D2000A01BE9217252006E6054CCC07B574173B9EC73004BB15BE004DA7BD8EFD38ABE",
+            "fee": 0,
+            "opblock": 8,
+            "ophash": "0000000080750400010000004443363231303336433135444530453033463433",
+            "optxt": "Change Key to secp256k1",
+            "optype": 2,
+            "payload": "",
+            "time": 0
+        }
+    ]
+}
+```
 ___
 ### addnode
 
