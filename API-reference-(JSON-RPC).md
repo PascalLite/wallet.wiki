@@ -500,7 +500,66 @@ Parameters
 ___
 ### nodestatus
 
-No parameters  
+No parameters
+
+Request
+```
+wget --post-data '{"method":"nodestatus","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "blocks": 58545,
+        "locked": false,
+        "netprotocol": {
+            "ver": 3,
+            "ver_a": 4
+        },
+        "netstats": {
+            "active": 25,
+            "breceived": 227342451,
+            "bsend": 949337836,
+            "clients": 22,
+            "servers": 3,
+            "servers_t": 3,
+            "tclients": 1141,
+            "total": 1177,
+            "tservers": 36
+        },
+        "nodeservers": [
+            {
+                "attempts": 0,
+                "ip": "141.184.137.39",
+                "lastcon": 1502968735,
+                "port": 4004
+            },
+            {
+                "attempts": 0,
+                "ip": "119.183.126.192",
+                "lastcon": 1502968685,
+                "port": 4004
+            },
+            {
+                "attempts": 0,
+                "ip": "93.181.54.70",
+                "lastcon": 1502966346,
+                "port": 4004
+            }
+        ],
+        "port": 4004,
+        "pow": "000000000000D232873B82B148BC9C3B03AB0EBFCE4CA09902BEF54B9DA41072",
+        "ready": true,
+        "ready_s": "",
+        "sbh": "36068B8C6D2388976BC095B69AE6383DF1673DA7ABC20C831FFABBB860F4511C",
+        "status_s": "Running",
+        "timestamp": 1502968763,
+        "version": "1.4.7"
+    }
+}
+```  
 ___
 ### getconnections
 
