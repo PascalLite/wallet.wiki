@@ -385,7 +385,20 @@ Provide an empty array if the payload wasn't encrypted with AES.
 ___
 ### getblockcount
 
-No parameters  
+No parameters
+
+Request
+```
+wget --post-data '{"method":"getblockcount","params":{"block":1},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": 58546
+}
+```
 ___
 ### getwalletaccounts
 
