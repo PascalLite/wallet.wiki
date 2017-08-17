@@ -410,9 +410,9 @@ ___
 ### getwalletpubkeys
 
 Parameters
-* **start** `number`  
+* **start** `number`  *Optional*
 Internal index of public key to start from. First public key in the wallet will have index 0
-* **max** `number`  
+* **max** `number`  *Optional*
 Number of public keys to return  
 ___
 ### getwalletaccountscount
@@ -420,6 +420,19 @@ ___
 Parameters
 * **enc_pubkey** `string` *Optional*  
 * **b58_pubkey** `string` *Optional*  
+
+Request
+```
+wget --post-data '{"method":"getwalletaccountscount","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": 3
+}
+```
 ___
 ### changekey
 
@@ -446,12 +459,51 @@ ___
 Parameters
 * **enc_pubkey** `string` *Optional*  
 * **b58_pubkey** `string` *Optional*  
+
+Request
+```
+wget --post-data '{"method":"getwalletcoins","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": 307.9967
+}
+```
 ___
 ### getblockoperation
 
 Parameters
 * **block** `number`
 * **opblock** `number`
+
+Request
+```
+wget --post-data '{"method":"getblockoperation","params":{"block":50100,"opblock":1},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "account": 248100,
+        "amount": -6.2705,
+        "block": 50100,
+        "dest_account": 249999,
+        "fee": 0,
+        "opblock": 1,
+        "ophash": "B4C3000024C90300060000003932433241394546424441334537353733413139",
+        "optxt": "Transaction Sent to 249999-75",
+        "optype": 1,
+        "payload": "",
+        "sender_account": 248100,
+        "time": 1500098356
+    }
+}
+```
 ___
 ### getblockoperations
 
@@ -459,6 +511,61 @@ Parameters
 * **block** `number`
 * **start** `number` *Optional*
 * **max** `number` *Optional*
+
+Request
+```
+wget --post-data '{"method":"getblockoperations","params":{"block":50100},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "account": 249999,
+            "amount": 0,
+            "block": 50100,
+            "enc_pubkey": "CA02200089927599939EDD01C65628E7E25F7A1FF511C9806D75DBF2917131C4217814DD20006CF4BC42292ED111C111D17D1A7B37D36F077340B60E918DA2AA424CE2777D8B",
+            "fee": 0,
+            "opblock": 0,
+            "ophash": "B4C300008FD00300010000003532454142363930464233383130444234433437",
+            "optxt": "Change Key to secp256k1",
+            "optype": 2,
+            "payload": "",
+            "time": 1500098356
+        },
+        {
+            "account": 248100,
+            "amount": -6.2705,
+            "block": 50100,
+            "dest_account": 249999,
+            "fee": 0,
+            "opblock": 1,
+            "ophash": "B4C3000024C90300060000003932433241394546424441334537353733413139",
+            "optxt": "Transaction Sent to 249999-75",
+            "optype": 1,
+            "payload": "",
+            "sender_account": 248100,
+            "time": 1500098356
+        },
+        {
+            "account": 248095,
+            "amount": -5.9795,
+            "block": 50100,
+            "dest_account": 249999,
+            "fee": 0,
+            "opblock": 2,
+            "ophash": "B4C300001FC90300060000003034374134423144354438323441464439333331",
+            "optxt": "Transaction Sent to 249999-75",
+            "optype": 1,
+            "payload": "",
+            "sender_account": 248095,
+            "time": 1500098356
+        }
+    ]
+}
+```
 ___
 ### getpendings
 
