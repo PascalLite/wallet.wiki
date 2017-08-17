@@ -504,7 +504,54 @@ No parameters
 ___
 ### getconnections
 
-No parameters  
+No parameters
+
+Request
+```
+wget --post-data '{"method":"getconnections","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "appver": "1.4.6lF",
+            "ip": "47.71.2.114",
+            "netver": 3,
+            "netver_a": 4,
+            "port": 4004,
+            "recv": 13069794,
+            "secs": 1049274,
+            "sent": 19812284,
+            "server": true
+        },
+        {
+            "appver": "1.4.7lF",
+            "ip": "194.167.12.205",
+            "netver": 3,
+            "netver_a": 4,
+            "port": 62308,
+            "recv": 10492256,
+            "secs": 1047327,
+            "sent": 18458351,
+            "server": false
+        },
+        {
+            "appver": "1.4.6lF",
+            "ip": "51.111.190.48",
+            "netver": 3,
+            "netver_a": 4,
+            "port": 55328,
+            "recv": 12809639,
+            "secs": 855351,
+            "sent": 13108329,
+            "server": false
+        }
+   ]
+}
+```
 ___
 ### stopnode
 
