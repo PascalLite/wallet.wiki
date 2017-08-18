@@ -411,6 +411,34 @@ Number of accounts to return
 Return accounts that are belong only to specified encryted public key
 * **b58_pubkey** `string` *Optional*  
 Return accounts that are belong only to specified Base58 public key
+
+Request
+```
+wget --post-data '{"method":"getwalletaccounts","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "account": 12495,
+            "balance": 0,
+            "enc_pubkey": "CA0220003E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A20005176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0",
+            "n_operation": 5,
+            "updated_b": 51208
+        },
+        {
+            "account": 3497,
+            "balance": 10.1231,
+            "enc_pubkey": "CA0220003E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A20005176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0",
+            "n_operation": 0,
+            "updated_b": 11663
+        }
+    ]
+}
+```
 ___
 ### getwalletpubkey
 
@@ -419,6 +447,25 @@ Parameters (at least one of the following)
 Return information about encryted public key
 * **b58_pubkey** `string`  
 Return information about Base58 public key
+
+Request
+```
+wget --post-data '{"method":"getwalletpubkey","params":{"b58_pubkey": "3GhhbopQp47PHYm6R3yF8jta6pTYptNRFCjGioyUZbypEpPEStbX3QEHZDQJoyG7NmDXzasddzdm9jMvfUt7dvX9Kt1dHDSw3UQiQp"},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "b58_pubkey": "3GhhbopQp47PHYm6R3yF8jta6pTYptNRFCjGioyUZbypEpPEStbX3QEHZDQJoyG7NmDXzasddzdm9jMvfUt7dvX9Kt1dHDSw3UQiQp",
+        "ec_nid": 714,
+        "enc_pubkey": "CA0220003E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A20005176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0",
+        "x": "3E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A",
+        "y": "5176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0"
+    }
+}
+```
 ___
 ### getwalletpubkeys
 
@@ -427,6 +474,29 @@ Parameters
 Internal index of public key to start from. First public key in the wallet will have index 0
 * **max** `number`  *Optional*
 Number of public keys to return  
+
+Request
+```
+wget --post-data '{"method":"getwalletpubkeys","params":{},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "b58_pubkey": "3GhhbopQp47PHYm6R3yF8jta6pTYptNRFCjGioyUZbypEpPEStbX3QEHZDQJoyG7NmDXzasddzdm9jMvfUt7dvX9Kt1dHDSw3UQiQp",
+            "can_use": true,
+            "ec_nid": 714,
+            "enc_pubkey": "CA0220003E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A20005176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0",
+            "name": "mywallet",
+            "x": "3E2F08F1E098AE2E2AECDB9169D6355376FD9864292E3DCFB750F67698C5663A",
+            "y": "5176415F852B97645F1DAAB20DFA007DB923C06C9D9DA59CAC548519124E4AD0"
+        }
+    ]
+}
+```
 ___
 ### getwalletaccountscount
 
