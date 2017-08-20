@@ -149,12 +149,12 @@ For example, a payload can be a comment for a specific payment
 Payload contents can be encrypted or stored as-is.  
 Can be one of:  
 "none" - do not encrypt payload (everyone will see payload contents)  
-"dest" - encrypt payload with destination account's public key (only receiver of the transaction will be able to decode the payload)  
+"dest" - encrypt payload with destination account's public key (only receiver of the transaction will be able to decode the payload) (Default)  
 "sender" - encrypt payload with source account public key (only sender will be able to see payload contents)
 
 Request
 ```
-wget --post-data '{"method":"sendto","params":{"sender":84140,"target":84135,"amount":0.9,"fee":0.1},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+wget --post-data '{"method":"sendto","params":{"sender":84140,"target":84135,"amount":0.9,"fee":0.1,"payload":"48656c6c6f2c20576f726c6421"},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
 ```
 Response
 ```
@@ -172,7 +172,7 @@ Response
         "ophash": "00000000AC480100060000003132413239373946443332333133393542454242",
         "optxt": "Transaction Sent to 84135-14",
         "optype": 1,
-        "payload": "",
+        "payload": "21100D0010000264D8FAFAE5548ABA5D346E5BCC6EE23225CE30AF00C8F42F29618E7CE6F339DD4BA60416A18BCA5046197685C2FD1CDBD378C3120F0FCF187C5408E9F92FBCBD",
         "sender_account": 84140,
         "time": 0
     }
