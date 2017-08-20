@@ -289,11 +289,14 @@ Amount of PASL to send
 * **fee** `float` *Optional*  
 Amount of fees to be included into transaction. Default: 0  
 * **payload** `string` *Optional*  
-Hex-encoded data to be included as payload into transaction  
+User-defined data in hex-encoded string format.  
+Payload contents will be assigned to a transaction and stored in the blockchain and will be accessible anytime later.  
+For example, a payload can be a comment for a specific payment  
 * **payload_method** `string` *Optional, ignored if "payload" field is not set*  
-Can be one of "none", "dest", "sender".  
+Payload contents can be encrypted or stored as-is.  
+Can be one of:  
 "none" - do not encrypt payload (everyone will see payload contents)  
-"dest" - encrypt paylaod with destination account's public key (only receiver of the transaction will be able to decode the payload)  
+"dest" - encrypt payload with destination account's public key (only receiver of the transaction will be able to decode the payload)  
 "sender" - encrypt payload with source account public key (only sender will be able to see payload contents)
 
 Request
