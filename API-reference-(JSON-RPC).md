@@ -373,18 +373,51 @@ If **payload_method** is **"pubkey"** you must provide one of the following para
 Public key in encrypted format
 * **b58_pubkey** `string` *Required*  
 Public key in Base58 format  
+
 If **payload_method** is **"aes"**:
 * **pwd** `string` *Required*  
 Password that will be used to encrypt payload with AES
+
+Request
+```
+wget --post-data '{"method":"payloadencrypt","params":{"payload":"48656c6c6f2c20576f726c6421","payload_method":"pubkey","b58_pubkey":"3GhhbojgrHApx2oXpK8178mY8tb8PDY84jckb5ALkZji8VuwuD7uFtY4nxqwYBYsgCPdehSPvTY9bNFk7RJfB28Xw7e9HMBUYz6TTm"},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "21100D0010000264D8FAFAE5548ABA5D346E5BCC6EE23225CE30AF00C8F42F29618E7CE6F339DD4BA60416A18BCA5046197685C2FD1CDBD378C3120F0FCF187C5408E9F92FBCBD"
+}
+```
 ___
 ### payloaddecrypt
 
 Parameters
 * **payload** `string`  
 Hex-string with payload data to be decrypted
-* **pwds** `array` *Required*  
-Passwords to be used if payload was encrypted with AES.  
-Provide an empty array if the payload wasn't encrypted with AES.  
+* **pwds** `array` *Optional*  
+Leave this parameter empty to decrypt a payload with one of the wallet's private keys.  
+Passwords will be used if payload was encrypted with AES.  
+
+Request
+```
+wget --post-data '{"method":"payloaddecrypt","params":{"payload":"21100D0010000264D8FAFAE5548ABA5D346E5BCC6EE23225CE30AF00C8F42F29618E7CE6F339DD4BA60416A18BCA5046197685C2FD1CDBD378C3120F0FCF187C5408E9F92FBCBD"},"id":1,"jsonrpc":"2.0"}' -qO- http://localhost:4003
+```
+Response
+```
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "enc_payload": "21100D0010000264D8FAFAE5548ABA5D346E5BCC6EE23225CE30AF00C8F42F29618E7CE6F339DD4BA60416A18BCA5046197685C2FD1CDBD378C3120F0FCF187C5408E9F92FBCBD",
+        "enc_pubkey": "CA022000011820968B3DDF60C21D686D49838EC4863A8AE8F9229CA5C4DC9EA8119EAC99200072576E709DE942879C5522B177650510C26681772F5DDE10D9329FAFE05DCC36",
+        "payload_method": "key",
+        "result": true,
+        "unenc_payload": "Hello, World!"
+    }
+}
+```
 ___
 ### getblockcount
 
